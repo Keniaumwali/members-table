@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react'
+﻿
+import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 
 import { useUsers, userKeys } from './features/users/queries.js'
@@ -25,13 +26,17 @@ function App() {
     update,
   } = useTableParams()
 
-  const [searchInput, setSearchInput] = useState(q)
-  const debouncedSearch = useDebounce(searchInput, 400)
+  // Keep the input synchronized with URL changes without
+  // setting state inside an effect.
+  const [searchState, setSearchState] = useState({
+    urlQuery: q,
+    value: q,
+  })
 
-  // Keep the search input synchronized with the URL.
-  useEffect(() => {
-    setSearchInput(q)
-  }, [q])
+  const searchInput =
+    searchState.urlQuery === q ? searchState.value : q
+
+  const debouncedSearch = useDebounce(searchInput, 400)
 
   // Update the URL and API search after the user stops typing.
   useEffect(() => {
@@ -63,8 +68,12 @@ function App() {
     if (!data || page * pageSize >= data.total) return
 
     const nextParams = {
-      ...params,
       page: page + 1,
+      pageSize,
+      sortBy,
+      order,
+      q,
+      gender,
     }
 
     queryClient.prefetchQuery({
@@ -92,10 +101,16 @@ function App() {
     })
   }
 
+  function handleSearchChange(value) {
+    setSearchState({
+      urlQuery: q,
+      value,
+    })
+  }
+
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-
         <header className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">
             Kigali Cooperative Directory
@@ -116,7 +131,7 @@ function App() {
         >
           <TableToolbar
             searchInput={searchInput}
-            onSearchChange={setSearchInput}
+            onSearchChange={handleSearchChange}
             gender={gender}
             onGenderChange={(value) => update({ gender: value })}
             pageSize={pageSize}
@@ -155,7 +170,12 @@ function App() {
               </div>
 
               {data.users.length === 0 ? (
-                <EmptyState />
+                <EmptyState
+  onClear={() => {
+    setSearchState({ urlQuery: '', value: '' })
+    update({ q: '', gender: '' })
+  }}
+/>
               ) : (
                 <UsersTable
                   users={data.users}
@@ -178,7 +198,6 @@ function App() {
         <footer className="mt-6 text-center text-xs text-slate-400">
           Abanyamuryango Cooperative Members Directory
         </footer>
-
       </div>
     </main>
   )

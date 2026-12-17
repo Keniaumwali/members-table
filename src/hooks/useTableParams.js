@@ -1,4 +1,5 @@
-﻿import { useCallback, useSyncExternalStore } from 'react'
+﻿
+import { useCallback, useSyncExternalStore } from 'react'
 
 const DEFAULT_PARAMS = {
   page: 1,
@@ -63,11 +64,7 @@ function getSnapshot() {
 }
 
 export function useTableParams() {
-  const search = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    () => '',
-  )
+  useSyncExternalStore(subscribe, getSnapshot, () => '')
 
   const params = readParams()
 
@@ -90,12 +87,12 @@ export function useTableParams() {
     })
 
     const query = searchParams.toString()
+
     const newUrl = query
       ? `${window.location.pathname}?${query}`
       : window.location.pathname
 
     window.history.pushState(null, '', newUrl)
-
     window.dispatchEvent(new PopStateEvent('popstate'))
   }, [])
 
