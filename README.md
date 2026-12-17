@@ -22,7 +22,8 @@ A responsive React application for browsing a directory of cooperative members. 
 
 ## Features
 
-- **Server-side pagination:** Navigate through members using Previous and Next controls.
+- **Server-side pagination:** Navigate through members using numbered pages, Previous and Next controls, and ellipses.
+- **Accessibility:** Semantic table markup, accessible sorting controls, current-page indicators, and visible keyboard focus states.
 - **Page-size selection:** Display 10, 20, or 50 members per page.
 - **Server-side sorting:** Sort members by first name, last name, email, and age.
 - **Debounced search:** Search members without sending a request for every keystroke.
@@ -134,12 +135,21 @@ The application uses a responsive layout built with Tailwind CSS.
 
 The following screenshots are included in the `screenshots/` directory:
 
-| View | Screenshot |
-|---|---|
-| Desktop directory | `screenshots/desktop.png` |
-| Mobile layout | `screenshots/mobile.png` |
-| Empty search results | `screenshots/empty-state.png` |
-| API error state | `screenshots/error-state.png` |
+
+## Screenshots
+
+### Desktop View
+![Desktop directory](screenshots/desktop.png)
+
+### Mobile View
+![Mobile layout](screenshots/mobile.png)
+
+### Empty Search Results
+![Empty state](screenshots/empty-state.png)
+
+### API Error State
+![Error state](screenshots/error-state.png)
+
 
 ## Author
 
